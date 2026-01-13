@@ -1,7 +1,8 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home';
 import VerifyBatch from './pages/VerifyBatch';
-import { ShieldCheck, Globe, Menu, X } from 'lucide-react';
+import NotFound from './pages/NotFound';
+import { Globe, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -13,18 +14,16 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20">
           <div className="flex items-center">
-            <div className="flex-shrink-0 flex items-center gap-2">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg">
-                <ShieldCheck color="#FDF8F3" size={24} />
-              </div>
+            <Link to="/" className="flex-shrink-0 flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <img src="/logo_brown.png" alt="CinnamonChain" className="w-10 h-10" />
               <span className="text-2xl font-bold tracking-tight text-primary">CINNAMON<span className="text-accent font-light">CHAIN</span></span>
-            </div>
+            </Link>
           </div>
 
           <div className="hidden md:flex items-center space-x-8">
-            <a href="/" className="text-primary/70 hover:text-primary font-medium transition-colors">Home</a>
+            <Link to="/" className="text-primary/70 hover:text-primary font-medium transition-colors">Home</Link>
             <a href="#" className="text-primary/70 hover:text-primary font-medium transition-colors">About Blockchain</a>
-            <button className="btn-primary scale-90">Verify Now</button>
+            <Link to="/" className="btn-primary scale-90">Verify Now</Link>
           </div>
 
           <div className="flex md:hidden items-center">
@@ -44,10 +43,10 @@ const Navbar = () => {
             className="md:hidden glass border-t border-black/5 overflow-hidden"
           >
             <div className="px-4 pt-2 pb-6 space-y-2">
-              <a href="/" className="block px-3 py-4 text-lg font-medium text-primary border-b border-black/5">Home</a>
+              <Link to="/" className="block px-3 py-4 text-lg font-medium text-primary border-b border-black/5">Home</Link>
               <a href="#" className="block px-3 py-4 text-lg font-medium text-primary border-b border-black/5">About Blockchain</a>
               <div className="pt-4">
-                <button className="w-full btn-primary text-lg">Verify Now</button>
+                <Link to="/" className="w-full btn-primary text-lg block text-center">Verify Now</Link>
               </div>
             </div>
           </motion.div>
@@ -61,10 +60,10 @@ const Footer = () => (
   <footer className="bg-primary text-surface py-12 px-6">
     <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
       <div>
-        <div className="flex items-center gap-2 mb-6">
-          <ShieldCheck color="#A26A3B" size={32} />
+        <Link to="/" className="flex items-center gap-2 mb-6 hover:opacity-80 transition-opacity">
+          <img src="/logo_brown.png" alt="CinnamonChain" className="w-8 h-8" />
           <span className="text-2xl font-bold tracking-tight">CINNAMON<span className="text-accent font-light">CHAIN</span></span>
-        </div>
+        </Link>
         <p className="text-surface/60 max-w-sm leading-relaxed">
           The ultimate blockchain-powered traceability solution for the finest Ceylon cinnamon.
           Ensuring quality, authenticity, and ethics from farm to your table.
@@ -73,7 +72,7 @@ const Footer = () => (
       <div className="md:justify-self-center">
         <h3 className="text-xl font-semibold mb-6 text-accent">Quick Links</h3>
         <ul className="space-y-4 text-surface/70">
-          <li><a href="#" className="hover:text-surface transition-colors">Home</a></li>
+          <li><Link to="/" className="hover:text-surface transition-colors">Home</Link></li>
           <li><a href="#" className="hover:text-surface transition-colors">Verification Process</a></li>
           <li><a href="#" className="hover:text-surface transition-colors">Privacy Policy</a></li>
         </ul>
@@ -101,11 +100,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/verify/:batchNo" element={<VerifyBatch />} />
-            <Route path="*" element={<div className="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center">
-              <h1 className="text-9xl font-black text-primary/10">404</h1>
-              <p className="text-2xl text-primary -mt-8 mb-8">Oops! This batch doesn't exist in our chain.</p>
-              <a href="/" className="btn-primary">Return Home</a>
-            </div>} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
