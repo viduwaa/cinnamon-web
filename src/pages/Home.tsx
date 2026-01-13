@@ -132,7 +132,6 @@ const Home = () => {
                         </p>
                         <div className="flex flex-wrap justify-center gap-4">
                             <button className="btn-primary px-10">Get Started</button>
-                            <button className="px-10 py-3 rounded-full border border-surface/20 text-surface hover:bg-surface/5 transition-all">Support Center</button>
                         </div>
                     </div>
                 </div>

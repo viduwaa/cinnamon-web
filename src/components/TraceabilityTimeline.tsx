@@ -12,8 +12,7 @@ import {
     Hash,
     Database,
     Star,
-    Droplets,
-    ExternalLink
+    Droplets
 } from 'lucide-react';
 import { useState } from 'react';
 import { clsx, type ClassValue } from 'clsx';
@@ -114,10 +113,18 @@ const TimelineItem = ({ tx, isLast }: { tx: any, isLast: boolean }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-primary/60 mb-6 bg-surface-dark/30 p-4 rounded-2xl">
                     {tx.transactionData && Object.entries(tx.transactionData).map(([key, value]: [string, any]) => {
                         if (['signature', 'photo', 'hashes'].includes(key.toLowerCase()) || typeof value === 'object') return null;
+
+                        // Check if this field represents a weight/quantity
+                        const isWeightField = key.toLowerCase().includes('weight') ||
+                            key.toLowerCase().includes('quantity') ||
+                            key.toLowerCase() === 'total_quantity';
+
+                        const displayValue = isWeightField ? `${value} kg` : String(value);
+
                         return (
                             <div key={key} className="flex flex-col">
                                 <span className="text-[10px] uppercase tracking-widest font-bold opacity-50 mb-0.5">{key.replace(/_/g, ' ')}</span>
-                                <span className="font-semibold text-primary">{String(value)}</span>
+                                <span className="font-semibold text-primary">{displayValue}</span>
                             </div>
                         );
                     })}
@@ -133,10 +140,9 @@ const TimelineItem = ({ tx, isLast }: { tx: any, isLast: boolean }) => {
                 </button>
 
                 {isExpanded && (
-                    <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        className="mt-6 pt-6 border-t border-black/5 space-y-4 overflow-hidden"
+                    <div
+                        className="mt-6 pt-6 border-t border-black/5 space-y-4 overflow-hidden animate-slideDown"
+                        style={{ willChange: 'height, opacity' }}
                     >
                         <div className="flex flex-col gap-3">
                             <div className="flex flex-col bg-black/5 p-4 rounded-xl border border-black/5">
@@ -163,22 +169,17 @@ const TimelineItem = ({ tx, isLast }: { tx: any, isLast: boolean }) => {
                                 </div>
                             </div>
 
-                            <div className="flex items-center justify-between p-4 bg-accent/5 rounded-xl border border-accent/10">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center text-accent">
-                                        <ShieldCheck size={18} />
-                                    </div>
-                                    <div>
-                                        <p className="text-[10px] font-bold uppercase tracking-wider text-accent leading-none mb-1">Status</p>
-                                        <p className="text-xs font-bold text-primary">Cryptographically Verified</p>
-                                    </div>
+                            <div className="flex items-center gap-3 p-4 bg-accent/5 rounded-xl border border-accent/10">
+                                <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center text-accent">
+                                    <ShieldCheck size={18} />
                                 </div>
-                                <button className="text-accent hover:text-primary p-2 transition-colors">
-                                    <ExternalLink size={16} />
-                                </button>
+                                <div>
+                                    <p className="text-[10px] font-bold uppercase tracking-wider text-accent leading-none mb-1">Status</p>
+                                    <p className="text-xs font-bold text-primary">Cryptographically Verified</p>
+                                </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
                 )}
             </motion.div>
         </div>

@@ -103,3 +103,19 @@ body::after {
     @apply bg-accent hover:bg-primary text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-xl active:scale-95 flex items-center justify-center gap-2;
   }
 }
+
+/* Accordion Animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.2s ease-out forwards;
+}
